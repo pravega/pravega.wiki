@@ -33,7 +33,7 @@
     * [PDP-44: Lightweight Transactions](PDP-44-(Single-Routing-Key-Batching))
     * [PDP-45: Health Check](PDP-45-(Pravega-Health-Check))
     * [PDP-46: Read Only Permissions For Reading Data](PDP-46-(Read-Only-Permissions-for-Reading-Data))
-    * [PDP-47: Pravega Message Queues](PDP-47-(Pravega-Consumption-Based-Retention))
+    * [PDP-47: Pravega Consumption Based Retention](PDP-47-(Pravega-Consumption-Based-Retention))
     * [PDP-48: Key-Value Tables Beta 2](PDP-48-(Key-Value-Tables-Beta-2))
     * [PDP-49: Segment Store Admin Gateway](PDP-49-(Segment-Store-Admin-Gateway))
     * [PDP-50: Stream Tags](PDP-50-(Stream-Tags))
