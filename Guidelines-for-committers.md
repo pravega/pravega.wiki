@@ -30,7 +30,7 @@ Date:   Tue Oct 3 19:27:45 2017 +0530
 ```
 
 ## Code coverage
-We currently use codecov. It gives a good indication of code coverage and try hard to keep the coverage of tests high, but we have found ourselves in situations in which the code coverage indicator was not giving an accurate estimate. Consequently, we look at it and take it seriously, but we don't use it in a binary way. We try to judicious about the report results.
+We currently use codecov. It gives a good indication of code coverage and try hard to keep the coverage of tests high. To this end try to increase coverage to the point where the bot approves. In the event that the code coverage indicator was not giving an accurate estimate, (for example because the code can only be covered by integration tests which have been added in the PR), we try to be judicious about the report results.
 
 ## Travis builds
 it is very important to make sure that the travis build passes before merging a pull request. In the case there is a build failure and as a committer you still feel that it can be merged, it is important that you leave a note in the pull request explaining the reason why you decided to merge despite the build failure.
