@@ -411,7 +411,7 @@ Full stack traces should be logged at Error levels, but never at info levels or 
 <a name="tests"/>
 
 # Test cases
-By default, all pull requests should include at least one test case. If it is a bug fix, then the test case should reproduce the issue it is fixing. If it is a new feature, then the test case(s) should cover all the new code and changes. Reviewers are expected to enforce this and request test cases from the contributor accordingly.
+In addition to the required code coverage, all pull requests should include at least one test case. If it is a bug fix, then the test case should reproduce the issue it is fixing. If it is a new feature, then the test case(s) should cover all the new code and changes. Reviewers are expected to enforce this and request test cases from the contributor accordingly.
 
 In some instances, providing a test case is really hard if not impossible, so it is acceptable for some pull requests to not have a test case, _e.g._, for some nasty race condition that is really hard to reproduce. In some cases, when doing the test is difficult but doable, we expect the contributor to go that extra mile and possibly build some classes that help with future test cases.
 
@@ -420,7 +420,7 @@ We also have a framework for system tests. Consider writing system tests to see 
 In addition, we have a tool that we can use for local stress testing and correctness testing (if you do not have access to a real cluster or want to debug locally). See [Local Stress Testing](Local-Stress-Testing).
 
 ## Test timeouts
-We don't want a broken test case with say a deadlock preventing a build from completing indefinitely. To avoid such situations, we typically add timeouts to test case. A fine-grained way of adding a `timeout` value is to set a parameter along with the `@Test` annotation like this:
+Tests should be designed to run quickly as there are many tests and they all get run on every PR. Additionally, we don't want a broken test case with say a deadlock preventing a build from completing indefinitely. To avoid such situations, we typically add timeouts to test case. A fine-grained way of adding a `timeout` value is to set a parameter along with the `@Test` annotation like this:
 
 ```
 @Test(timeout = 30000)
