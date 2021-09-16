@@ -1,5 +1,5 @@
-**Status: Work In Progress.**
-Discussion and comments in [Issue 3246](https://github.com/pravega/pravega/issues/3246).
+**Status: Completed.**
+Discussion and comments in [Issue 6013](https://github.com/pravega/pravega/issues/6013).
 
 
 Table of Contents:
@@ -14,7 +14,7 @@ Table of Contents:
 ***
 
 # Motivation
-Enable a way to add Tags to a given Stream. Tags are _**singleton labels**_ that are useful specify identifying attributes of a Pravega Stream that are meaningful and relevant to users. These singleton tags do not directly imply semantics to the core Pravega system. Tags can be used to organize and select a subset of Streams under a given Scope.
+Enable a way to add Tags to a given Stream. Tags are _**singleton labels**_ that are useful to specify identifying attributes of a Pravega Stream that are meaningful and relevant to users. These singleton tags do not directly imply semantics to the core Pravega system. Tags can be used to organize and select a subset of Streams under a given Scope.
 
 This will enable the ability to tag streams with the type of content indicating whether the stream contains video, JSON, or something else for the given Scope.
 
@@ -98,10 +98,10 @@ The below already existing REST APIs on the controller will be updated to handle
 
 # Server-Side Changes
 ## Segment Store
-- No changes expected here. The controller will interact with the TableSegments to store the Tag metadata and the reverse index.
+- No changes are expected here. The controller will interact with the TableSegments to store the Tag metadata and the reverse index.
 
 ## Controller
 - The UpdateStream workflow will be modified to update the tags information and ensure an inverted index for the tags is populated.
 
 # Limitations
-- Tagging Scopes is out of scope for this PDP. There has been a discussion on adding metadata fields to Scope which would help describe/group the scopes better. This should be addressed in a seperate PDP.
+- Tagging Scopes is out of scope for this PDP. There has been a discussion on adding metadata fields to Scope which would help describe/group the scopes better. This should be addressed in a separate PDP.
