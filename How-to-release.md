@@ -225,7 +225,7 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
     1. Change `pravegaVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
 ### Release.
-* Do this step only when you are ready for GA, do not release if there are outstanding blo0cking defects and potentially new RC is required.
+* Do this step only when you are ready for GA, do not release if there are outstanding blocking defects and potentially new RC is required.
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
