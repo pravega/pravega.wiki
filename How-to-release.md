@@ -21,7 +21,7 @@ Before you begin, take a moment to ensure that you have the following:
 
    # Create the secring.gpg and adding your gpg key to it
 
-   > gpg --export-secret-key 3AA5C34371567BD2 > /home/pbelgundi/.gnupg/secring.gpg
+   > gpg --export-secret-key 3AA5C34371567BD2 > /home/<user>/.gnupg/secring.gpg
    > gpg --import /home/<user>/.gnupg/secring.gpg
    ```
 
