@@ -142,7 +142,7 @@ Once you generate your GPG key, upload it to [keyserver.ubuntu.com](https://keys
 ```
 This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
-To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for your signing.keyId (again short form), and it should display the key along with UID and other details.
+To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for your signing.keyId (short form), and it should display the key along with UID and other details.
 
 ## Step 3: Upload the files to the pre-release draft
 
@@ -205,10 +205,8 @@ Once you are ready, run the following steps:
 * Identify your gpg signing key (in short form) using this command:
 ```
 > gpg --list-keys --keyid-format SHORT
-
 #~/.gnupg/pubring.kbx
 #pub   rsa4096/567C9ABC 2021-03-06 [SC]
-
 ```
 Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the `signing.keyId=`
 
@@ -235,6 +233,7 @@ Once the release is done, create an issue and corresponding pull request to chan
 # Validating the release
 
 See:
+
 https://github.com/pravega/pravega/wiki/Pravega-Release-Validation-Checklist
 https://github.com/pravega/pravega/wiki/Simple-Release-Candidate-Validation
 https://github.com/pravega/pravega/wiki/Basics-of-Verifying-Pravega-Security
