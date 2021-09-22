@@ -10,15 +10,21 @@ Before you begin, take a moment to ensure that you have the following:
 
    ```
    # List the keys
-   gpg --list-secret-keys --keyid-format LONG
+   > gpg --list-secret-keys --keyid-format LONG
 
    # Locate the key id, which is of the form `Dg4D421F...`
 
-   # Create the secring.gpg
-   gpg --export-secret-key <Your key-id> ~/.gnupg/secring.gpg
+   # Create the secring.gpg and adding your gpg key to it
+   > gpg --export-secret-key 3AD4DAD2C25B4C07 > /home/pbelgundi/.gnupg/secring.gpg
+   > gpg --import /home/<user>/.gnupg/secring.gpg
    ```
 2. Dockerhub username/password with access to the Pravega repository
-3. Sonatype username/password with access to the `io.pravega` group
+   For setting up docker see: https://docs.docker.com/engine/install/ubuntu/
+   For configuring to run as a non-root user see: 
+   https://docs.docker.com/engine/install/linux-postinstall/, https://docs.docker.com/engine/security/rootless/
+
+3. Request access to Sonatype Repository (https://oss.sonatype.org/) for the `io.pravega` group. 
+   One this is granted you should have a valid  username/password for this.
 
 
 Also, note the following:
@@ -143,7 +149,8 @@ Add the list to the release notes file and attach it the notes box in the releas
 
 ## Step 5: Publishing
 
-Once this is all done, publish the release candidate by clicking on the button on the draft page. Once published, request the developers and community to validate the candidate.
+Once this is all done, publish the release candidate by clicking on the button on the draft page. 
+Once published, request the developers and community to validate the candidate.
 
 # Releasing
 
@@ -159,7 +166,9 @@ The process to do this is pretty much the same as the one of creating a release 
 1. The tag should not have an `rcA` in it. If the successful rc is `v0.3.0-rc0`, then the release tag is `v0.3.0`.
 2. Do not check the pre-release box.
 
-## Pushing the images to Docker Hub
+## Pushing the images to Docker Hub 
+
+_NOTE: This step is needed only for GA releases and not for release candidates._
 
 For this step, you need a [Docker Hub](https://hub.docker.com) account. If your account is not associated to Pravega, then please get in touch with some committer who can grant you access.
 
@@ -172,14 +181,25 @@ Note: You might need to use `sudo` to run the last two commands. Also, for the s
 
 ## Publishing on Sonatype -> Maven Central
 
-For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. Your account also needs to be associated to Pravega to be able to publish the artifacts. 
+For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
+Your account also needs to be associated to Pravega to be able to publish the artifacts. 
 
 Once you are ready, run the following steps:
-* Build with the following command:
+* Identify your gpg signing key in short form using this command:
 ```
-# Note: Add your signing key id (example: 00B5050F) to `signing.keyId` property in gradle.properties before you run this command. 
-./gradlew clean assemble publish -PdoSigning=true -Psigning.password=<signing-password> -PpublishUrl=mavenCentral -PpublishUsername=<sonatype-username> -PpublishPassword=<sonatype-password>
+> gpg --list-keys --keyid-format SHORT
+
+#~/.gnupg/pubring.kbx
+#pub   rsa4096/567C9ABC 2021-03-06 [SC]
+
 ```
+Here the signing.keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the key `signing.keyId=`
+
+* Now Build with the following command:
+``` 
+./gradlew clean assemble publish -PdoSigning=true '-Psigning.password=<signing-password>' -PpublishUrl=mavenCentral '-PpublishUsername=<sonatype-username>' '-PpublishPassword=<sonatype-password>'
+```
+
 * Login to Nexus Repository Manager using sonatype credentials with write access to io.pravega group.
 * Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format iopravega-XXXX, for example iopravega-1004)
 * Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
