@@ -10,14 +10,21 @@ Before you begin, take a moment to ensure that you have the following:
 
    ```
    # List the keys
-   > gpg --list-secret-keys --keyid-format LONG
+   > $ gpg --list-secret-keys --keyid-format=long
+     `/Users/hubot/.gnupg/secring.gpg`
+     `------------------------------------`
+     `sec   4096R/3AA5C34371567BD2 2016-03-10 [expires: 2017-03-10]`
+     `uid                          Hubot `
+     `ssb   4096R/42B317FD4BA89E7A 2016-03-10`
 
-   # Locate the key id, which is of the form `Dg4D421F...`
+    In above output the key id, is `3AA5C34371567BD2`
 
    # Create the secring.gpg and adding your gpg key to it
-   > gpg --export-secret-key 3AD4DAD2C25B4C07 > /home/pbelgundi/.gnupg/secring.gpg
+
+   > gpg --export-secret-key 3AA5C34371567BD2 > /home/pbelgundi/.gnupg/secring.gpg
    > gpg --import /home/<user>/.gnupg/secring.gpg
    ```
+
 2. Dockerhub username/password with access to the Pravega repository
    For setting up docker see: https://docs.docker.com/engine/install/ubuntu/
    For configuring to run as a non-root user see: 
@@ -185,7 +192,7 @@ For this step, you need a Sonatype account. See this [guide](http://central.sona
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
 
 Once you are ready, run the following steps:
-* Identify your gpg signing key in short form using this command:
+* Identify your gpg signing key (in short form) using this command:
 ```
 > gpg --list-keys --keyid-format SHORT
 
@@ -193,7 +200,7 @@ Once you are ready, run the following steps:
 #pub   rsa4096/567C9ABC 2021-03-06 [SC]
 
 ```
-Here the signing.keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the key `signing.keyId=`
+Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the `signing.keyId=`
 
 * Now Build with the following command:
 ``` 
@@ -204,11 +211,15 @@ Here the signing.keyId is `567C9ABC`. Copy this value and paste it in gradle.pro
 * Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format iopravega-XXXX, for example iopravega-1004)
 * Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
 * Once the operation completes, locate the URL field in the Summary tab of the newly closed repository (it will be something like https://oss.sonatype.org/content/repositories/iopravega-XXXX where XXXX is the number of the staging repository). This should be tested to ensure that all artifacts are present and functions as expected.
+
 * To test, use for example, the `flink-connectors` to verify that it can locate and build with the staging artifacts. Concretely:
     1. Change `pravegaVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
+
+#Validating the release
+TBD
 
 ## Change the Pravega version.
 
