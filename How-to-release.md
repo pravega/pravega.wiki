@@ -129,18 +129,20 @@ for file in ./*.zip ; do gpg --armor --output $file.asc --detach-sig $file ; don
 * If you are using `Ubuntu`, you will need to replace `md5` command with `md5sum`. On Mac `md5` will work.
 * If you encounter an error `gpg: signing failed: Operation cancelled` when the `gpg` command is executed, execute the script using `sudo`. 
 * You might also see a warning `gpg: WARNING: unsafe ownership on homedir '/home/...`. Ignore it. 
+*Note*: In the future, we might want to automate the generation of checksums via gradle.
 
-This script assumes the presence of a GPG key to sign the artifacts. Make sure to generate a key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
+This script assumes the presence of a GPG key to sign the artifacts. 
+Make sure to generate a key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
 
 https://help.github.com/en/articles/generating-a-new-gpg-key
 
 Once you generate your GPG key, upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
 ```
-> gpg --keyserver keyserver.ubuntu.com --send-keys <signing.keyid in LONG format>
+> gpg --keyserver keyserver.ubuntu.com --send-keys <signing.keyid in SHORT format>
 ```
 This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
-*Note*: In the future, we might want to automate the generation of checksums via gradle.
+To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for your signing.keyId (again short form), and it should display the key along with UID and other details.
 
 ## Step 3: Upload the files to the pre-release draft
 
