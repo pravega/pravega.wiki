@@ -41,6 +41,9 @@ Also, note the following:
 * Some of the preparatory work for the release begins days in advance. For example, you will likely need to prepare the release notes in advance.
 * The entire process from beginning to end may span more than a day. For example, you might cut a release a branch (say, `r0.8`) on one day and release from that branch another day. Similarly, before you publish a release in Maven Central it is staged there and manually verified for the release, which can take more than a day. 
 
+# Announcing the release
+When starting the release process, create a new release specific channel on pravega.io [slack](https://app.slack.com/client/TB1VB9AN4/C02EFGPPBD4) with name like `pravega-release-090` and keep posting the progress on the release on this channel from time to time. You can also ask external contributors to validate the release using this channel.
+
 # Preparing the branch
 
 Preparing the branch consists of making any necessary changes to the branch you will be working on as part of releasing. There are two possible situations:
@@ -219,7 +222,9 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
 #Validating the release
-TBD
+https://github.com/pravega/pravega/wiki/Pravega-Release-Validation-Checklist
+https://github.com/pravega/pravega/wiki/Simple-Release-Candidate-Validation
+https://github.com/pravega/pravega/wiki/Basics-of-Verifying-Pravega-Security
 
 ## Change the Pravega version.
 
