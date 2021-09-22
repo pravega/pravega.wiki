@@ -201,6 +201,7 @@ Note: You might need to use `sudo` to run the last two commands. Also, for the s
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
 
+### Publish to sonaype.
 Once you are ready, run the following steps:
 * Identify your gpg signing key (in short form) using this command:
 ```
@@ -219,10 +220,12 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 * Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format iopravega-XXXX, for example iopravega-1004)
 * Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
 * Once the operation completes, locate the URL field in the Summary tab of the newly closed repository (it will be something like https://oss.sonatype.org/content/repositories/iopravega-XXXX where XXXX is the number of the staging repository). This should be tested to ensure that all artifacts are present and functions as expected.
-
+### Test.
 * To test, use for example, the `flink-connectors` to verify that it can locate and build with the staging artifacts. Concretely:
     1. Change `pravegaVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
+### Release.
+* Do this step only when you are ready for GA, do not release if there are outstanding blo0cking defects and potentially new RC is required.
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
