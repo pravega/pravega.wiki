@@ -26,13 +26,14 @@ Before you begin, take a moment to ensure that you have the following:
    ```
 
 2. Dockerhub username/password with access to the Pravega repository
+   
    For setting up docker see: https://docs.docker.com/engine/install/ubuntu/
+
    For configuring to run as a non-root user see: 
    https://docs.docker.com/engine/install/linux-postinstall/, https://docs.docker.com/engine/security/rootless/
 
 3. Request access to Sonatype Repository (https://oss.sonatype.org/) for the `io.pravega` group. 
    One this is granted you should have a valid  username/password for this.
-
 
 Also, note the following:
 
