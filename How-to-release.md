@@ -221,10 +221,13 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
-#Validating the release
+# Validating the release
+
+See:
 https://github.com/pravega/pravega/wiki/Pravega-Release-Validation-Checklist
 https://github.com/pravega/pravega/wiki/Simple-Release-Candidate-Validation
 https://github.com/pravega/pravega/wiki/Basics-of-Verifying-Pravega-Security
+
 
 ## Change the Pravega version.
 
