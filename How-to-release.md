@@ -169,7 +169,7 @@ Add the list to the release notes file and attach it the notes box in the releas
 Once this is all done, publish the release candidate by clicking on the button on the draft page. 
 Once published, request the developers and community to validate the candidate.
 
-# Staging the Release Candidate to Sonatype Nexus Repository
+# Staging the Release Candidate
 
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
