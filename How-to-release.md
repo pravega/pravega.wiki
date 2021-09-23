@@ -17,9 +17,9 @@ Before you begin, take a moment to ensure that you have the following:
      `uid                          Hubot `
      `ssb   4096R/42B317FD4BA89E7A 2016-03-10`
 
-    In above output the key id, is `3AA5C34371567BD2`
+    Here key id, is `3AA5C34371567BD2`
 
-   # Create the secring.gpg and adding your gpg key to it
+   # Create the secring.gpg and add your gpg key to it
 
    > gpg --export-secret-key 3AA5C34371567BD2 > /home/<user>/.gnupg/secring.gpg
    > gpg --import /home/<user>/.gnupg/secring.gpg
@@ -33,7 +33,7 @@ Before you begin, take a moment to ensure that you have the following:
    https://docs.docker.com/engine/install/linux-postinstall/, https://docs.docker.com/engine/security/rootless/
 
 3. Request access to Sonatype Repository (https://oss.sonatype.org/) for the `io.pravega` group. 
-   One this is granted you should have a valid  username/password for this.
+   One this is granted you should have a valid  username/password that enables you to log-in to https://oss.sonatype.org/
 
 Also, note the following:
 
@@ -91,7 +91,7 @@ Once the steps above are done, we need to make version changes to both `master` 
 
 **Note:** Ask the admin to prevent direct pushes of commits to the new branch except by the member performing the release and one or two other committers. Changes to the branch will then require an approved pull request. 
 
-# Pushing a release candidate out
+# Publish the Release Candidate to Github
 
 ## Step 1: Create a release on GitHub
 
@@ -169,34 +169,7 @@ Add the list to the release notes file and attach it the notes box in the releas
 Once this is all done, publish the release candidate by clicking on the button on the draft page. 
 Once published, request the developers and community to validate the candidate.
 
-# Releasing
-
-Once you are happy with the release candidate, we can start the release process. There are three main parts for a Pravega release:
-
-1. Releasing on GitHub
-2. Pushing images to Docker Hub
-3. Publishing on Sonatype -> Maven Central
-
-## Releasing on GitHub
-
-The process to do this is pretty much the same as the one of creating a release candidate. The only two differences are:
-1. The tag should not have an `rcA` in it. If the successful rc is `v0.3.0-rc0`, then the release tag is `v0.3.0`.
-2. Do not check the pre-release box.
-
-## Pushing the images to Docker Hub 
-
-_NOTE: This step is needed only for final releases and not for release candidates._
-
-For this step, you need a [Docker Hub](https://hub.docker.com) account. If your account is not associated to Pravega, then please get in touch with some committer who can grant you access.
-
-Once you are ready, run the following steps:
-* `docker login` (using a dockerhub account with write access)
-* `./gradlew clean docker dockerPush` (this pushes the specific version tags)
-* `docker push pravega/pravega:latest pravega/bookkeeper:latest` (this updates the latest tags, if desired)
-
-Note: You might need to use `sudo` to run the last two commands. Also, for the second one, you might need to run push separately for the two images. 
-
-## Publishing on Sonatype -> Maven Central
+# Staging the Release Candidate to Sonatype Nexus Repository
 
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
@@ -226,6 +199,35 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 * To test, use for example, the `flink-connectors` to verify that it can locate and build with the staging artifacts. Concretely:
     1. Change `pravegaVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
+
+# Releasing
+
+Once you are happy with the release candidate, we can start the release process. There are three main parts for a Pravega release:
+
+1. Releasing on GitHub
+2. Pushing images to Docker Hub
+3. Publishing on Sonatype -> Maven Central
+
+## Releasing on GitHub
+
+The process to do this is pretty much the same as the one of creating a release candidate. The only two differences are:
+1. The tag should not have an `rcA` in it. If the successful rc is `v0.3.0-rc0`, then the release tag is `v0.3.0`.
+2. Do not check the pre-release box.
+
+## Pushing the images to Docker Hub 
+
+_NOTE: This step is needed only for final releases and not for release candidates._
+
+For this step, you need a [Docker Hub](https://hub.docker.com) account. If your account is not associated to Pravega, then please get in touch with some committer who can grant you access.
+
+Once you are ready, run the following steps:
+* `docker login` (using a dockerhub account with write access)
+* `./gradlew clean docker dockerPush` (this pushes the specific version tags)
+* `docker push pravega/pravega:latest pravega/bookkeeper:latest` (this updates the latest tags, if desired)
+
+Note: You might need to use `sudo` to run the last two commands. Also, for the second one, you might need to run push separately for the two images. 
+
+## Publishing on Sonatype -> Maven Central
 
 ### Release. 
 
