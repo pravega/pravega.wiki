@@ -174,8 +174,8 @@ Once published, request the developers and community to validate the candidate.
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
 
-### Publish to sonaype staging repository
-Run the following steps to publish the release artifacts to a sonatype stating repository.
+### Publish to sonatype staging repository
+Run the following steps to publish the release artifacts to a sonatype staging repository.
 
 1. Identify your gpg signing key (in short form) using this command:
 ```
@@ -201,6 +201,8 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
     2. Run `./gradlew clean build`
 
 # Releasing
+
+**NOTE: All steps in this section only need to be done on for a final(GA) release and not for release candidates.**
 
 Once you are happy with the release candidate, we can start the release process. There are three main parts for a Pravega release:
 
@@ -229,11 +231,9 @@ Note: You might need to use `sudo` to run the last two commands. Also, for the s
 
 ## Publishing on Sonatype -> Maven Central
 
-### Release. 
+*** WARNING : Once a release has been pushed out to Maven Central it cannot be undone, so make sure this is the Release Candidate you want to push out  before clicking the Release button. ***
 
-_NOTE: This step is needed only for final releases and not for release candidates._
-
-* When satisfied that everything is working, you can select the Release button in the top menu bar.
+* When satisfied that everything is working, you can select the Release button in the top menu bar. 
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
 ## Change the Pravega version.
