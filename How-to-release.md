@@ -202,7 +202,7 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 
 # Releasing
 
-**NOTE: All steps in this section only need to be done on for a final(GA) release and not for release candidates.**
+_NOTE: All steps in this section only need to be done for a final(GA) release and **not** for Release Candidates._
 
 Once you are happy with the release candidate, we can start the release process. There are three main parts for a Pravega release:
 
@@ -217,8 +217,6 @@ The process to do this is pretty much the same as the one of creating a release 
 2. Do not check the pre-release box.
 
 ## Pushing the images to Docker Hub 
-
-_NOTE: This step is needed only for final releases and not for release candidates._
 
 For this step, you need a [Docker Hub](https://hub.docker.com) account. If your account is not associated to Pravega, then please get in touch with some committer who can grant you access.
 
