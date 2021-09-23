@@ -185,7 +185,7 @@ The process to do this is pretty much the same as the one of creating a release 
 
 ## Pushing the images to Docker Hub 
 
-_NOTE: This step is needed only for GA releases and not for release candidates._
+_NOTE: This step is needed only for final releases and not for release candidates._
 
 For this step, you need a [Docker Hub](https://hub.docker.com) account. If your account is not associated to Pravega, then please get in touch with some committer who can grant you access.
 
@@ -201,9 +201,10 @@ Note: You might need to use `sudo` to run the last two commands. Also, for the s
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
 Your account also needs to be associated to Pravega to be able to publish the artifacts. 
 
-### Publish to sonaype.
-Once you are ready, run the following steps:
-* Identify your gpg signing key (in short form) using this command:
+### Publish to sonaype staging repository
+Run the following steps to publish the release artifacts to a sonatype stating repository.
+
+1. Identify your gpg signing key (in short form) using this command:
 ```
 > gpg --list-keys --keyid-format SHORT
 #~/.gnupg/pubring.kbx
@@ -211,7 +212,7 @@ Once you are ready, run the following steps:
 ```
 Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the `signing.keyId=`
 
-* Now Build with the following command:
+2. Build with the following command:
 ``` 
 ./gradlew clean assemble publish -PdoSigning=true '-Psigning.password=<signing-password>' -PpublishUrl=mavenCentral '-PpublishUsername=<sonatype-username>' '-PpublishPassword=<sonatype-password>'
 ```
@@ -220,12 +221,16 @@ Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties 
 * Under Build Promotion -> Staging Repositories, locate the staging repository that was created for the latest publish (format iopravega-XXXX, for example iopravega-1004)
 * Select the repository and select the Close button in the top menu bar. This will perform validations to ensure that the contents meets the maven requirements (contains signatures, javadocs, sources, etc). This operation takes a short time to complete, press the Refresh button in the top menu bar occasionally until the operation completes.
 * Once the operation completes, locate the URL field in the Summary tab of the newly closed repository (it will be something like https://oss.sonatype.org/content/repositories/iopravega-XXXX where XXXX is the number of the staging repository). This should be tested to ensure that all artifacts are present and functions as expected.
+
 ### Test.
 * To test, use for example, the `flink-connectors` to verify that it can locate and build with the staging artifacts. Concretely:
     1. Change `pravegaVersion` in `gradle.properties` to the staging version
     2. Run `./gradlew clean build`
-### Release.
-* Do this step only when you are ready for GA, do not release if there are outstanding blocking defects and potentially new RC is required.
+
+### Release. 
+
+_NOTE: This step is needed only for final releases and not for release candidates._
+
 * When satisfied that everything is working, you can select the Release button in the top menu bar.
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
 
