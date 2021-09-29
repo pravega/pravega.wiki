@@ -136,9 +136,23 @@ Make sure to generate a key in the case you don't have one and to upload it to y
 
 https://help.github.com/en/articles/generating-a-new-gpg-key
 
-Once you generate your GPG key, upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
+Once you generate your GPG key, find out its short form using:
 ```
-> gpg --keyserver keyserver.ubuntu.com --send-keys <signing.keyid in SHORT format>
+> gpg --list-signatures --keyid-format 0xshort
+/home/mylocaluser/.gnupg/pubring.kbx
+---------------------------------
+pub   rsa3072/0x3ABDEC12 2021-01-27 [SC] [expires: 2023-01-27]
+      74524542545300A398653AB5242798823ABDEC12
+uid           [ultimate] Other Name <otheremail@example.com>
+sig 3        0x3ABDEC12 2021-01-27  Other Name <alarconj@gmail.com>
+sub   rsa3072 2021-01-27 [E] [expires: 2023-01-27]
+sig          0x3ABDEC12 2021-01-27  Julian Alarcon <alarconj@gmail.com>
+```
+Here KeyId is **0x3ABDEC12**
+
+Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
+```
+> gpg --keyserver keyserver.ubuntu.com --send-keys <KeyId>
 ```
 This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
