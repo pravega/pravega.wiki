@@ -136,7 +136,7 @@ Make sure to generate a key in the case you don't have one and to upload it to y
 
 https://help.github.com/en/articles/generating-a-new-gpg-key
 
-Once you generate your GPG key, find out its short form using:
+Once you have a GPG key, find out its short form using:
 ```
 > gpg --list-signatures --keyid-format 0xshort
 /home/mylocaluser/.gnupg/pubring.kbx
@@ -156,7 +156,7 @@ Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this
 ```
 This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
-To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for your signing.keyId (short form), and it should display the key along with UID and other details.
+To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for <KeyId> there, and it should display the key along with UID and other details.
 
 ## Step 3: Upload the files to the pre-release draft
 
@@ -176,28 +176,32 @@ Create a release notes text file containing the following:
 * `<commit-id-of-last-release>` depends on the kind of release you are doing. If it is bug-fix release, then we can use the tag of the last branch release. For new branches, we have been adding `branch-X.Y` tags at the branch point for convenience. 
 * `<current-commit-id>` is the commit point of the release candidate you are working on. If you have manually tagged the release candidate, then you can go ahead and use it in the log command above.
 
-Add the list to the release notes file and attach it the notes box in the release draft. See previous releases for an example of how to put together notes.
+Add the list to the release notes file and attach it to the notes box in the release draft. See previous releases for an example of how to put together notes.
 
 ## Step 5: Publishing
 
 Once this is all done, publish the release candidate by clicking on the button on the draft page. 
-Once published, request the developers and community to validate the candidate.
+Once published, request the developers and the community to validate the candidate.
 
 # Staging the Release Candidate
 
 For this step, you need a Sonatype account. See this [guide](http://central.sonatype.org/pages/ossrh-guide.html) for how to create an account. 
-Your account also needs to be associated to Pravega to be able to publish the artifacts. 
+Your account also needs to be associated to Pravega (io.pravega) to be able to publish the artifacts. 
 
 ### Publish to sonatype staging repository
 Run the following steps to publish the release artifacts to a sonatype staging repository.
 
-1. Identify your gpg signing key (in short form) using this command:
+1. Do the following local changes to `gradle.properties` (_these should not be pushed to the branch_)
+a. Identify your gpg signing key using this command:
 ```
 > gpg --list-keys --keyid-format SHORT
 #~/.gnupg/pubring.kbx
 #pub   rsa4096/567C9ABC 2021-03-06 [SC]
 ```
-Here the keyId is `567C9ABC`. Copy this value and paste it in gradle.properties against the `signing.keyId=`
+Here the keyId is `567C9ABC`. 
+Copy the keyId and paste it against the `signing.keyId=` in gradle.properties.
+
+b. Make sure pravegaVersion in gradle.properties does not end with -SNAPSHOT. If it does then remove the "-SNAPSHOT" part.
 
 2. Build with the following command:
 ``` 
