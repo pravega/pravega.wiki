@@ -247,7 +247,7 @@ Note: You might need to use `sudo` to run the last two commands. Also, for the s
 
 ## Publishing to Maven Central
 
-**WARNING ** _Once a release has been pushed to Maven Central it cannot be undone, so make sure to validate that the release candidate you are attempting to release to maven is the right one before pushing the "Release" button._
+**WARNING** _Once a release has been pushed to Maven Central it cannot be undone, so make sure to validate that the release candidate you are attempting to release to maven is the right one before pushing the "Release" button._
 
 * When satisfied that everything is working, you can select the Release button in the top menu bar. 
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
