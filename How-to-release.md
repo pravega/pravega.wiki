@@ -156,7 +156,7 @@ Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this
 ```
 This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
-To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" for <KeyId> there, and it should display the key along with UID and other details.
+To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" your `KeyId` there, and it should display the key along with UID and other details.
 
 ## Step 3: Upload the files to the pre-release draft
 
