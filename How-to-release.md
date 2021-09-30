@@ -245,12 +245,13 @@ Once you are ready, run the following steps:
 
 Note: You might need to use `sudo` to run the last two commands. Also, for the second one, you might need to run push separately for the two images. 
 
-## Publishing on Sonatype -> Maven Central
+## Publishing to Maven Central
 
-*** WARNING : Once a release has been pushed out to Maven Central it cannot be undone, so make sure this is the Release Candidate you want to push out  before clicking the Release button. ***
+**WARNING ** _Once a release has been pushed to Maven Central it cannot be undone, so make sure to validate that the release candidate you are attempting to release to maven is the right one before pushing the "Release" button._
 
 * When satisfied that everything is working, you can select the Release button in the top menu bar. 
 * Wait until it shows up in Maven Central, it takes some [time](http://central.sonatype.org/pages/ossrh-guide.html#SonatypeOSSMavenRepositoryUsageGuide-9.ActivateCentralSync).
+* You can validate the upload to Maven Central by searching for "io.pravega" on https://search.maven.org/. The result should show the latest release on top.
 
 ## Change the Pravega version.
 
