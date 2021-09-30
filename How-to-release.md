@@ -148,7 +148,7 @@ sig 3        0x3ABDEC12 2021-01-27  Other Name <alarconj@gmail.com>
 sub   rsa3072 2021-01-27 [E] [expires: 2023-01-27]
 sig          0x3ABDEC12 2021-01-27  Julian Alarcon <alarconj@gmail.com>
 ```
-Here KeyId is **0x3ABDEC12**
+Here KeyId is **0x3ABDEC12**. Yours could look different.
 
 Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
 ```
