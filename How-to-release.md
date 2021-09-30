@@ -201,7 +201,7 @@ a. Identify your gpg signing key using this command:
 Here the keyId is `567C9ABC`. 
 Copy the keyId and paste it against the `signing.keyId=` in gradle.properties.
 
-b. Make sure pravegaVersion in gradle.properties does not end with -SNAPSHOT. If it does then remove the "-SNAPSHOT" part.
+b. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does then remove the `-SNAPSHOT` part.
 
 2. Build with the following command:
 ``` 
