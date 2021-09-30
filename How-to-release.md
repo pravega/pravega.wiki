@@ -33,7 +33,7 @@ Before you begin, take a moment to ensure that you have the following:
    https://docs.docker.com/engine/install/linux-postinstall/, https://docs.docker.com/engine/security/rootless/
 
 3. Request access to Sonatype Repository (https://oss.sonatype.org/) for the `io.pravega` group. 
-   One this is granted you should have a valid  username/password that enables you to log-in to https://oss.sonatype.org/
+   Once this is granted you should have a valid  username/password that enables you to log-in to https://oss.sonatype.org/
 
 Also, note the following:
 
