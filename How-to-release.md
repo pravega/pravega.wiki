@@ -104,14 +104,18 @@ Save it as a draft. You will make it visible once you get all the release notes 
 
 ## Step 2: Build the distribution
 
-Run the following commands, assuming for the sake of example that the branch we are working on is `r0.3`:
+a. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does, then remove the `-SNAPSHOT` part.
+
+b. Run the following commands, assuming for the sake of example that the branch we are working on is `r0.3`:
 
 ```
    > git checkout r0.3
    > ./gradlew clean distribution
 ```
 
-The files resulting from the build will be under `build/distributions`. For each one of the `.zip` and `.tgz` files in that directory, generate checksums (currently `md5`, `sha1`, and `sha256`). It is easy to do it with a simple bash script along the lines of:
+The files resulting from the build will be under `build/distributions`.
+ 
+c. For each one of the `.zip` and `.tgz` files in that directory, generate checksums (currently `md5`, `sha1`, and `sha256`). It is easy to do it with a simple bash script along the lines of:
 
 ```
 #!/bin/bash
@@ -132,7 +136,8 @@ for file in ./*.zip ; do gpg --armor --output $file.asc --detach-sig $file ; don
 *Note*: In the future, we might want to automate the generation of checksums via gradle.
 
 This script assumes the presence of a GPG key to sign the artifacts. 
-Make sure to generate a key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
+
+d. Make sure to generate a key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
 
 https://help.github.com/en/articles/generating-a-new-gpg-key
 
