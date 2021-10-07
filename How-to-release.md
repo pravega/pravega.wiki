@@ -104,9 +104,20 @@ Save it as a draft. You will make it visible once you get all the release notes 
 
 ## Step 2: Build the distribution
 
-a. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does, then remove the `-SNAPSHOT` part.
+1. Do the following local changes to `gradle.properties` (_these should not be pushed to the branch_)
 
-b. Run the following commands, assuming for the sake of example that the branch we are working on is `r0.3`:
+a. Identify your gpg signing key using this command:
+```
+> gpg --list-keys --keyid-format SHORT
+#~/.gnupg/pubring.kbx
+#pub   rsa4096/567C9ABC 2021-03-06 [SC]
+```
+Here the keyId is `567C9ABC`. Copy the keyId and paste it against the `signing.keyId=` in gradle.properties.
+
+b. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does, then remove the `-SNAPSHOT` part.
+
+
+2. Run the following commands, assuming for the sake of example that the branch we are working on is `r0.3`:
 
 ```
    > git checkout r0.3
@@ -136,32 +147,6 @@ for file in ./*.zip ; do gpg --armor --output $file.asc --detach-sig $file ; don
 *Note*: In the future, we might want to automate the generation of checksums via gradle.
 
 This script assumes the presence of a GPG key to sign the artifacts. 
-
-d. Make sure to generate a key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
-
-https://help.github.com/en/articles/generating-a-new-gpg-key
-
-Once you have a GPG key, find out its short form using:
-```
-> gpg --list-signatures --keyid-format 0xshort
-/home/mylocaluser/.gnupg/pubring.kbx
----------------------------------
-pub   rsa3072/0x3ABDEC12 2021-01-27 [SC] [expires: 2023-01-27]
-      74524542545300A398653AB5242798823ABDEC12
-uid           [ultimate] Other Name <otheremail@example.com>
-sig 3        0x3ABDEC12 2021-01-27  Other Name <alarconj@gmail.com>
-sub   rsa3072 2021-01-27 [E] [expires: 2023-01-27]
-sig          0x3ABDEC12 2021-01-27  Julian Alarcon <alarconj@gmail.com>
-```
-Here KeyId is **0x3ABDEC12**. Yours could look different.
-
-Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
-```
-> gpg --keyserver keyserver.ubuntu.com --send-keys <KeyId>
-```
-This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
-
-To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" your `KeyId` there, and it should display the key along with UID and other details.
 
 ## Step 3: Upload the files to the pre-release draft
 
@@ -194,21 +179,35 @@ For this step, you need a Sonatype account. See this [guide](http://central.sona
 Your account also needs to be associated to Pravega (io.pravega) to be able to publish the artifacts. 
 
 ### Publish to sonatype staging repository
-Run the following steps to publish the release artifacts to a sonatype staging repository.
 
-1. Do the following local changes to `gradle.properties` (_these should not be pushed to the branch_)
-a. Identify your gpg signing key using this command:
+1. Make sure to generate a GPG key in the case you don't have one and to upload it to your GitHub profile. Here is a pointer on how to do it:
+
+https://help.github.com/en/articles/generating-a-new-gpg-key
+
+Once you have a GPG key, find out its short form using:
 ```
-> gpg --list-keys --keyid-format SHORT
-#~/.gnupg/pubring.kbx
-#pub   rsa4096/567C9ABC 2021-03-06 [SC]
+> gpg --list-signatures --keyid-format 0xshort
+/home/mylocaluser/.gnupg/pubring.kbx
+---------------------------------
+pub   rsa3072/0x3ABDEC12 2021-01-27 [SC] [expires: 2023-01-27]
+      74524542545300A398653AB5242798823ABDEC12
+uid           [ultimate] Other Name <otheremail@example.com>
+sig 3        0x3ABDEC12 2021-01-27  Other Name <alarconj@gmail.com>
+sub   rsa3072 2021-01-27 [E] [expires: 2023-01-27]
+sig          0x3ABDEC12 2021-01-27  Julian Alarcon <alarconj@gmail.com>
 ```
-Here the keyId is `567C9ABC`. 
-Copy the keyId and paste it against the `signing.keyId=` in gradle.properties.
+Here KeyId is **0x3ABDEC12**. Yours could look different.
 
-b. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does, then remove the `-SNAPSHOT` part.
+Now upload it to [keyserver.ubuntu.com](https://keyserver.ubuntu.com) using this command:
+```
+> gpg --keyserver keyserver.ubuntu.com --send-keys <KeyId>
+```
+This will enable Sonatype to validate your archives and we'll also have all our Pravega keys in one place. 
 
-2. Build with the following command:
+To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" your `KeyId` there, and it should display the key along with UID and other details.
+
+2. Run the following steps to publish the release artifacts to a sonatype staging repository.
+Build with the following command:
 ``` 
 ./gradlew clean assemble publish -PdoSigning=true '-Psigning.password=<signing-password>' -PpublishUrl=mavenCentral '-PpublishUsername=<sonatype-username>' '-PpublishPassword=<sonatype-password>'
 ```
