@@ -100,9 +100,25 @@ On the GitHub repository page, go to releases and create a new draft. On the dra
 * Mark it as a "pre-release". 
 * Fill out the tag field and select the appropriate branch. Note that this is a release candidate, so the tag should look like `vX.Y.Z-rcA`
 
+## Step 2: Add Release notes
+
+Create a release notes text file containing the following:
+
+1. Some introductory text, highlighting the important changes going in the release.
+2. A full list of commits that you can get with the following command:
+
+```
+   > git log <commit-id-of-last-release>..<current-commit-id>
+```
+
+* `<commit-id-of-last-release>` depends on the kind of release you are doing. If it is bug-fix release, then we can use the tag of the last branch release. For new branches, we have been adding `branch-X.Y` tags at the branch point for convenience. 
+* `<current-commit-id>` is the commit point of the release candidate you are working on. If you have manually tagged the release candidate, then you can go ahead and use it in the log command above.
+
+Add the list to the release notes file and attach it to the notes box in the release draft. See previous releases for an example of how to put together notes.
+
 Save it as a draft. You will make it visible once you get all the release notes and uploaded artifacts in order.
 
-## Step 2: Build the distribution
+## Step 3: Build the distribution
 
 1. Do the following local changes to `gradle.properties` (_these should not be pushed to the branch_)
 
@@ -115,7 +131,6 @@ a. Identify your gpg signing key using this command:
 Here the keyId is `567C9ABC`. Copy the keyId and paste it against the `signing.keyId=` in gradle.properties.
 
 b. Make sure `pravegaVersion` in gradle.properties does not end with `-SNAPSHOT`. If it does, then remove the `-SNAPSHOT` part.
-
 
 2. Run the following commands, assuming for the sake of example that the branch we are working on is `r0.3`:
 
@@ -151,22 +166,6 @@ This script assumes the presence of a GPG key to sign the artifacts.
 ## Step 3: Upload the files to the pre-release draft
 
 In the pre-release draft on GitHub, upload all the files under `build/distributions`. Follow the instructions on the page, it is straightforward.
-
-## Step 4: Release notes
-
-Create a release notes text file containing the following:
-
-1. Some introductory text, highlighting the important changes going in the release.
-2. A full list of commits that you can get with the following command:
-
-```
-   > git log <commit-id-of-last-release>..<current-commit-id>
-```
-
-* `<commit-id-of-last-release>` depends on the kind of release you are doing. If it is bug-fix release, then we can use the tag of the last branch release. For new branches, we have been adding `branch-X.Y` tags at the branch point for convenience. 
-* `<current-commit-id>` is the commit point of the release candidate you are working on. If you have manually tagged the release candidate, then you can go ahead and use it in the log command above.
-
-Add the list to the release notes file and attach it to the notes box in the release draft. See previous releases for an example of how to put together notes.
 
 ## Step 5: Publishing
 
