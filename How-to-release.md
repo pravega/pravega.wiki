@@ -163,7 +163,7 @@ for file in ./*.zip ; do gpg --armor --output $file.asc --detach-sig $file ; don
 
 This script assumes the presence of a GPG key to sign the artifacts. 
 
-## Step 3: Upload the files to the pre-release draft
+## Step 4: Upload the files to the pre-release draft
 
 In the pre-release draft on GitHub, upload all the files under `build/distributions`. Follow the instructions on the page, it is straightforward.
 
