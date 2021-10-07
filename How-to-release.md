@@ -206,7 +206,8 @@ This will enable Sonatype to validate your archives and we'll also have all our 
 To confirm if the key got uploaded, visit https://keyserver.ubuntu.com and "Search" your `KeyId` there, and it should display the key along with UID and other details.
 
 2. Run the following steps to publish the release artifacts to a sonatype staging repository.
-Build with the following command:
+
+* Build with the following command:
 ``` 
 ./gradlew clean assemble publish -PdoSigning=true '-Psigning.password=<signing-password>' -PpublishUrl=mavenCentral '-PpublishUsername=<sonatype-username>' '-PpublishPassword=<sonatype-password>'
 ```
