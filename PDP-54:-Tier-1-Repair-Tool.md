@@ -36,10 +36,10 @@ These are the initial set of requirements for the Tier-1 Repair Tool, some of th
 # Assumptions
 - Initially, this PDP assumes that the main objective is to get the system in working state. This means that other topics, like re-creating operations with the actual input of user data is a secondary (or at least separate) goal.
 - This work does not help the Admin on how to repair a damaged `DurableLog`. In other words, we assume from the Admin a sufficient level of expertise to identify the root cause of the data loss or corruption and apply the right set of changes in the Repair Log to get the system back to work with minimal impact on user data. Again, a guideline Admin on this topic can be addressed separately.
-- This approach can help to data loss problems in Tier-1 as long as `DurableLog` can read data from the underlying Tier-1 implementation (missing, duplicated, partially written entries). However, this tool cannot go beyond what is readable for a `DurableLog` (i.e., a loss of a Bookkeeper Ledger metadata in Zookeeper cannot be addressed with this tool).
 
 # Limitations
 - Tier-1 log implementations (e.g., Bookkeeper) do not support entry edits. This means that all the operations in the Repair Log need to be copy-on-write. For large logs, this could be time consuming, as the original log should be read, and then the Repair Log written.
+- There are many types of data loss/corruption. The current approach can help to data loss problems in Tier-1 as long as `DurableLog` can read data from the underlying Tier-1 implementation (missing, duplicated, partially written entries). However, this tool cannot go beyond what is readable for a `DurableLog` (i.e., a loss of a Bookkeeper Ledger metadata in Zookeeper cannot be addressed with this tool).
 
 # Discarded Approaches
 n/a
