@@ -39,4 +39,4 @@
     * [PDP-50: Stream Tags](PDP-50-(Stream-Tags))
     * [PDP-51: Segment Container Event Processor](PDP-51-(Segment-Container-Event-Processor))
     * [PDP-53: Robust Garbage Collection for SLTS](PDP-53-(Robust-Garbage-Collection-for-SLTS))
-    * [PDP-54: Tier-1 Repair Tool](PDP-54-(Tier-1-Repair-Tool))
+    * [PDP-54: Tier-1 Repair Tool](PDP-54:-Tier-1-Repair-Tool)
