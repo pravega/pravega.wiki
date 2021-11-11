@@ -40,6 +40,7 @@ These are the initial set of requirements for the Tier-1 Repair Tool, some of th
 # Limitations
 - Tier-1 log implementations (e.g., Bookkeeper) do not support entry edits. This means that all the operations in the Repair Log need to be copy-on-write. For large logs, this could be time consuming, as the original log should be read, and then the Repair Log written.
 - There are many types of data loss/corruption. The current approach can help to data loss problems in Tier-1 as long as `DurableDataLog` can read data from the underlying Tier-1 implementation (missing, duplicated, partially written entries). However, this tool cannot go beyond what is readable for a `DurableDataLog` (i.e., a loss of a Bookkeeper Ledger metadata in Zookeeper cannot be addressed with this tool).
+- Given that both the Repair and Debug logs are reserved log ids, there should be only one repair operation at a time (i.e., 2 admins cannot attempt to perform parallel repair operations in the system).
 
 # Discarded Approaches
 n/a
