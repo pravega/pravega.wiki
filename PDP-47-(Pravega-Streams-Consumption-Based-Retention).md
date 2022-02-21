@@ -116,7 +116,6 @@ The Client side API `updateTruncationStreamCut` can be invoked for this. It woul
 
 ## Controller Changes
 
-
 Controller should support these 3 new APIs :
 
 ### New APIs
@@ -139,6 +138,9 @@ For this, it would need to maintain a list of Subscribers and their last publish
 At every Truncation Cycle runs, if a Stream has _Consumption_ based retention configured, Controller should pull up Stream-Cuts corresponding to all Subscribers and arrive at a common truncation Stream-Cut and then truncate the Stream at this point.
 
 **Note:** Additionally, for Streams with Consumption based retention, the truncation process should also generate a new StreamCut and add it to the Retention Set at every truncation cycle. Though this is not useful for CBR, it would be necessary to allow truncations if the policy changes from CBR to a Time/Space based retention policy later.
+
+![image](https://user-images.githubusercontent.com/48939557/154911074-c361936a-d836-4d61-9cda-a817f8dfbcad.png)
+
 
 ## CBR Fallback Policy
 
