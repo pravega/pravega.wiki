@@ -73,6 +73,9 @@ Reference: http://pravega.io/docs/latest/javadoc/clients/io/pravega/client/strea
 Note that publishing a Stream-Cut from Client to Controller does not cause the Stream to be truncated at that Stream-Cut.
 Truncation would happen "asynchronously" and "eventually" based on the common truncation Stream-Cut as well as min/max limits for the CBR Retention Policy.
 
+![image](https://user-images.githubusercontent.com/48939557/154910827-17fa7b2b-685c-4452-bd5b-9a30d7575b60.png)
+
+
 ## Client Changes
 A Stream with "Consumption" based retention policy can be read by Subscriber as well as non-Subscriber Reader Groups.
 
