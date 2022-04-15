@@ -307,7 +307,7 @@ This is accomplished as follows:
 * Prefer [Lombok's synchronized](https://projectlombok.org/features/Synchronized.html) to the Java synchronized keyword.
 * Classes passed into or returned from methods should not be used to circumvent ownership, lock ordering etc. IE: Passing a mutable map to a setter is not ok, even if the map itself is threadsafe as the caller could retain a copy of it and modify it later to the surprise of the class holding it.
     * This is generally not a problem for "top level" classes being "wired together", but other mutable class being passed into or returned from a method should be viewed with suspicion, and avoided if possible. 
-
+* Following from the above rules `Collections.synchronizedList()` wrapping is discouraged because it does not 'internalize' the synchronization because the caller is expected synchronize while iterating. When threadsafe collections are needed the 'concurrent' collections are prefered. (If there is no concurrency required but synchronization is needed for passing an object between threads, immutable lists/objects are prefered, but if this is inconvenient, `Vector` may be a replacement for "synchronizedList".)
 
 Within the Pravega host there are some more specific rules:
 * Multiple operations can occur in parallel to each of the components of the system, even involving the same stream.
