@@ -420,7 +420,9 @@ We also have a framework for system tests. Consider writing system tests to see 
 In addition, we have a tool that we can use for local stress testing and correctness testing (if you do not have access to a real cluster or want to debug locally). See [Local Stress Testing](Local-Stress-Testing).
 
 ## Test timeouts
-Tests should be designed to run quickly as there are many tests and they all get run on every PR. Additionally, we don't want a broken test case with say a deadlock preventing a build from completing indefinitely. To avoid such situations, we typically add timeouts to test case. A fine-grained way of adding a `timeout` value is to set a parameter along with the `@Test` annotation like this:
+Tests should be designed to run quickly as there are many tests and they all get run on every PR. For this reason sleeps or other time consuming operations should be avoided if at all possible. Similarly the use of fixed resources such as static variables or constant ports which would prevent test parallelization are not allowed. (There are multiple utility classes in `testcommon` to work within these constraints)
+
+Additionally, we don't want a broken test case with say a deadlock preventing a build from completing indefinitely. To avoid such situations, we typically add timeouts to test case. A fine-grained way of adding a `timeout` value is to set a parameter along with the `@Test` annotation like this:
 
 ```
 @Test(timeout = 30000)
