@@ -114,12 +114,16 @@ These ports should be occupied:  `zookeeper on 4000 , controller on 9090, rest s
 
 `$ cd pravega`
 
+`$ git init`
+
 `$ gradle startStandalone`
 
 ## From source code(.tgz):
 `$ tar xvf pravega.tgz`
 
 `$ cd pravega`
+
+`$ git init`
 
 `$ gradle startStandalone`
 
@@ -283,7 +287,11 @@ By default `pravega-samples` use the latest version of pravega from maven centra
 
 Replace `127.0.0.1` with host ip of your local machine where the controller is running.
 
-Start HelloWorld Writer
+Go to the generated Pravega samples:
+
+`$ cd pravega-samples/pravega-client-examples/build/install/pravega-client-examples`
+
+Start HelloWorld Writer:
 
 `$ ./bin/helloWorldWriter [-scope myScope] [-name myStream] [-uri tcp://127.0.0.1:9090] [-routingkey myRK] [-message 'hello world']`
 
