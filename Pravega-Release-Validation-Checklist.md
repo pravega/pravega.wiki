@@ -307,6 +307,9 @@ Start ConsoleReader:
 
 `$ ./bin/consoleReader [-scope myScope] [-name myStream] [-uri tcp://127.0.0.1:9090]`
 
+# Verifying Pravega Security
+
+To validate that Pravega Security works correctly on the new release, please check this [document](https://github.com/pravega/pravega/wiki/Basics-of-Verifying-Pravega-Security)
 
 
 
