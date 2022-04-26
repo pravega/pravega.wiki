@@ -116,7 +116,7 @@ These ports should be occupied:  `zookeeper on 4000 , controller on 9090, rest s
 
 `$ git init`
 
-`$ gradle startStandalone`
+`$ gradlew startStandalone`
 
 ## From source code(.tgz):
 `$ tar xvf pravega.tgz`
@@ -125,7 +125,7 @@ These ports should be occupied:  `zookeeper on 4000 , controller on 9090, rest s
 
 `$ git init`
 
-`$ gradle startStandalone`
+`$ gradlew startStandalone`
 
 ## From docker images:
 `$ docker run -it -e HOST_IP=<ip> -p 9090:9090 -p 12345:12345 pravega/pravega:latest standalone`
