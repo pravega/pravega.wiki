@@ -9,14 +9,14 @@
 Say, there is a new Pravega release candidate (RC) build and you want to quickly verify that Pravega security is working. This document lists some of the tests you should run. 
 
 Note: 
-* We are assuming the branch/tag being tested is `v0.6.1-rc6`. Replace it with the appropriate version when running the commands mentioned in these tests when you run them against another branch. 
+* We are assuming the branch/tag being tested is `v0.10.1-rc0`. Replace it with the appropriate version when running the commands mentioned in these tests when you run them against another branch. 
 * These tests don't verify all the Security features of Pravega, but rather verify Pravega securiy at a "sanity" level only. 
 
 ## Test #1: Verify security in Pravega standalone mode cluster 
 
 The goal of this test is to verify TLS and auth in Pravega standalone mode cluster. In this example, we run Pravega from the source code, but you can also use the release distribution. 
 
-1. Clone the repo. `$ git clone -b v0.6.1-rc6 https://github.com/pravega/pravega.git`
+1. Clone the repo. `$ git clone -b v0.10.1-rc0 https://github.com/pravega/pravega.git`
 
 2. Change directory to pravega. `$ cd pravega`
 
@@ -32,6 +32,7 @@ The goal of this test is to verify TLS and auth in Pravega standalone mode clust
 
    # Enable and configure TLS: 
    singlenode.security.tls.enable=true
+   singlenode.security.tls.protocolVersion=TLSv1.2,TLSv1.3
    singlenode.security.tls.privateKey.location=../config/server-key.key
    singlenode.security.tls.certificate.location=../config/server-cert.crt
    singlenode.security.tls.keyStore.location=../config/server.keystore.jks
@@ -63,7 +64,7 @@ The goal of this test is to verify TLS and auth in Pravega standalone mode clust
 
 1. Build pravega/pravega and pravega/bookkeeper Docker images locally from source code. 
    ```
-   $ git clone -b v0.6.1-rc6 https://github.com/pravega/pravega.git
+   $ git clone -b v0.10.1-rc0 https://github.com/pravega/pravega.git
    
    $ cd pravega
 
@@ -80,7 +81,7 @@ The goal of this test is to verify TLS and auth in Pravega standalone mode clust
 version: "3"
 services:
 zookeeper:
-  image: zookeeper:3.5.5
+  image: zookeeper:3.6.3
   ports:
     - "2181:2181"
 
@@ -145,6 +146,7 @@ controller:
       -Dlog.level="DEBUG"
       -Dcontroller.service.port=9090
       -Dcontroller.auth.tlsEnabled=true
+      -controller.security.tls.protocolVersion=TLSv1.2,TLSv1.3
       -Dcontroller.auth.tlsCertFile="/pki/server-cert.crt"
       -Dcontroller.auth.tlsTrustStore="/pki/ca-cert.crt"
       -Dcontroller.auth.tlsKeyFile="/pki/server-key.key"
@@ -185,12 +187,15 @@ segmentstore:
     JAVA_OPTS: |
       -Dlog.level="DEBUG"
       -Dpravegaservice.enableTls=true
+      -Dpravegaservice.security.tls.protocolVersion=TLSv1.2,TLSv1.3
       -Dpravegaservice.enableTlsReload=false
       -Dpravegaservice.certFile="/pki/server-cert.crt"
       -Dpravegaservice.keyFile="/pki/server-key.key"
       -Dpravegaservice.secureZK=false
       -Dpravegaservice.zkTrustStore="/pki/zk.truststore.jks"
       -Dpravegaservice.zkTrustStorePasswordPath="/pki/zk.truststore.jks.password"
+      -Dpravegaservice.security.tls.server.keyStore.location="/pki/server.keystore.jks"
+      -Dpravegaservice.security.tls.server.keyStore.pwd.location="/pki/server.keystore.jks.passwd"
       -DautoScale.tlsEnabled=true
       -DautoScale.tlsCertFile="/pki/server-cert.crt"
       -DautoScale.validateHostName=false
@@ -259,19 +264,19 @@ Note:
 
    `/path/to/pravega $./gradlew install`
 
-2. Note the Pravega client version. `$ ls -lrt ~/.m2/repository/io/pravega/pravega-client`. Say, the most recent version built from the last step is `0.6.1`. 
+2. Note the Pravega client version. `$ ls -lrt ~/.m2/repository/io/pravega/pravega-client`. Say, the most recent version built from the last step is `0.9.0`. 
 
 3. Clone the Pravega samples repo. 
 
-   Note: We are using the branch `r0.6` here as the server is of a similar branch. Replace it with an appropriate version, depending on the version you are trying to verify. 
+   Note: We are using the branch `r0.9` here as the server is of a similar branch. Replace it with an appropriate version, depending on the version you are trying to verify. 
 
    ```
-   $ git clone -b r0.6 https://github.com/pravega/pravega-samples.git
+   $ git clone -b r0.9 https://github.com/pravega/pravega-samples.git
    ```
 
 4. Change directory: `$ cd pravega-samples`
 
-5. Modify the `pravegaVersion` in `gradle.properties`. (We noted version `0.6.1` in the current version, earlier in this document.)
+5. Modify the `pravegaVersion` in `gradle.properties`. (We noted version `0.10.1` in the current version, earlier in this document.)
 
 6. Build Pravega samples. 
    ```
