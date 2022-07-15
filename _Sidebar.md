@@ -40,3 +40,4 @@
     * [PDP-51: Segment Container Event Processor](PDP-51-(Segment-Container-Event-Processor))
     * [PDP-53: Robust Garbage Collection for SLTS](PDP-53-(Robust-Garbage-Collection-for-SLTS))
     * [PDP-54: Tier-1 Repair Tool](PDP-54-(Tier-1-Repair-Tool))
+    * [PDP-55: New Reader API on segment level](PDP-55:-New-reader-API-on-segment-level)
