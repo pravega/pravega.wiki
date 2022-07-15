@@ -143,13 +143,11 @@ class ReaderRunnable implements Runnable {
    }
 }
 
-ReaderRunnable r = new ReaderRunnable();
-
 // Reader 1 on Thread 1
-new Thread(r).start();
+new Thread(new ReaderRunnable(reader1)).start();
 
 // Reader 2 on Thread 2
-new Thread(r).start();
+new Thread(new ReaderRunnable(reader2)).start();
 
 void checkReassign() {
    List<SegmentRange> current = rg.getUnassigned();
@@ -181,4 +179,4 @@ The downstream readers needs to actively assign the new segments to continue rea
 1. We focus on the fixed number of segments that do not need to periodically or actively check the segment information. This can give us the basic functionality for the downstream connectors to integrate.
 2. We add the controller call and logics to handle auto-scaling.
 3. Still open: Develop an automatic assign method on the reader group for all readers based on load balance.
-4. Still open: Support a `void commit(Map<SegmentRange, long> offsets);` method that informs Pravega back of the processing succeeded, but this map also needs to be internally persisted, so when reader recovers, it can go back to its last-committed position.
+4. Still open: When reader recovers with no information, it can go back to its last-committed position, but that needs some coordination.
