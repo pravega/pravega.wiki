@@ -6,10 +6,8 @@ We have four checks in place at the moment for pull requests:
 
 1. Developer Certificate of Origin (DCO)
 2. Code coverage
-3. Travis build
+3. GitHub Actions build
 4. Branch conflicts
-
-None of them are currently required to enable the merge, but the DCO check will soon be mandatory.
  
 ## Developer Certificate of Origin (DCO)
 It is very important that all individual commits of a pull requests have been signed off. The DCO plugin verifies it and fails the check if there is at least one unsigned commit.
