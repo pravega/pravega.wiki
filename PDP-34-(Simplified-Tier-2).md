@@ -1,7 +1,5 @@
 **Spec Author:** Sachin Joshi
 
-**Lead Developer: ** Sachin Joshi
-
 **Status: COMPLETE & MERGED.**
 
 # Summary
