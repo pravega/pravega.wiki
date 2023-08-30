@@ -1,6 +1,6 @@
 # Proposal for implementation of a new Segment level reader
 
-**Status**: Under Discussion
+**Status**: PR open
 
 **Related issues**:  #TBD
 
